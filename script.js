@@ -1,4 +1,4 @@
-const targetWord = "iloveu";
+const targetWord = "marryme";
 const wordleForm = document.getElementById("wordleForm");
 const wordleGuessInput = document.getElementById("wordleGuess");
 const wordleFeedback = document.getElementById("wordleFeedback");
