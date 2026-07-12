@@ -143,7 +143,7 @@ guessButtons.forEach((button) => {
     const isCorrect = button.dataset.correct === "true";
     button.classList.add(isCorrect ? "correct" : "wrong");
     imageGuessFeedback.textContent = isCorrect
-      ? "Exactement, c’est un souvenir de douceur."
+      ? "Exactement, c’est un souvenir du jour qui a marquée le début de notre histoire."
       : "Presque… essaie encore, mon cœur.";
   });
 });
