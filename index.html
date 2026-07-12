@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pour Léa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <main class="letter">
+        <div class="envelope-flap"></div>
+        <div class="stamp">✿</div>
+        <div class="letter-header">
+          <h1>À ma Léa</h1>
+        </div>
+        <section class="timeline-card" aria-label="Compteur de jours ensemble">
+          <div class="timeline-title">Depuis le 26/06/2026</div>
+          <div id="daysTogether" class="timeline-value">0 jours</div>
+          <div class="timeline-subtitle">de moments partagés, de douceur, de souvenirs.</div>
+        </section>
+        <p class="intro">
+          Mon cœur a choisi de te laisser un petit passage secret, fait de mots,
+          de surprises et de douceur. Ouvre cette lettre comme on ouvre un rêve.
+        </p>
+        <p class="beauty-block">
+          Tu es magnifique, vraie, intense et impossible à oublier. Ta beauté ne vient pas seulement de ce que tu vois,
+          mais de la façon dont tu es, de la manière dont tu tiens la vie, et de l’impact que tu as sur tout ce qui t’entoure.
+          Je ne veux pas te perdre, parce que tu es l’une des rares personnes qui rendent tout plus fort, plus clair, et plus vrai.
+        </p>
+
+        <section class="game-layout">
+          <div class="play-area">
+            <article class="card card-wordle">
+              <h2>Mot secret</h2>
+              <p>Devine le mot caché, mon amour : il ressemble à un vrai Wordle.</p>
+              <form id="wordleForm" class="wordle-form">
+                <input id="wordleGuess" maxlength="6" autocomplete="off" placeholder="6 lettres" />
+                <button type="submit">Essayer</button>
+              </form>
+              <div id="wordleFeedback" class="feedback">Essaie autant de fois que tu veux.</div>
+              <div id="wordleBoard" class="wordle-board" aria-label="Plateau Wordle"></div>
+            </article>
+
+            <article class="card card-puzzle">
+              <h2>Jeu de l’image</h2>
+              <p>Regarde la photo et choisis le mot qui lui correspond le mieux.</p>
+              <div class="image-guess" aria-label="Mini jeu d’image">
+                <img src="img1.jpg" alt="Photo à deviner" />
+                <div class="guess-options">
+                  <button type="button" class="guess-btn" data-correct="false">Un secret</button>
+                  <button type="button" class="guess-btn" data-correct="true">Un souvenir</button>
+                  <button type="button" class="guess-btn" data-correct="false">Une étoile</button>
+                  <button type="button" class="guess-btn" data-correct="false">Une tempête</button>
+                </div>
+              </div>
+              <div id="imageGuessFeedback" class="feedback">Choisis un mot, mon cœur.</div>
+            </article>
+          </div>
+
+          <article class="card card-notepad">
+            <h2>Petit carnet</h2>
+            <textarea id="letterNote" rows="5" placeholder="Écris ce que tu ressens..."></textarea>
+            <div class="photo-viewer" aria-label="Galerie de souvenirs">
+              <img id="galleryImage" src="img2.jpg" alt="Souvenir" />
+              <div class="photo-controls">
+                <button type="button" id="prevPhoto">← Précédent</button>
+                <button type="button" id="nextPhoto">Page suivante →</button>
+              </div>
+              <div id="photoCounter" class="photo-counter">1 / 4</div>
+            </div>
+          </article>
+        </section>
+
+        <section class="love-archive" aria-label="Petits trésors pour Léa">
+          <div class="archive-banner">
+            <div class="archive-badge">✦</div>
+            <div>
+              <h2>Ce que je vois en toi</h2>
+              <p>Quelques vérités simples, parce que tu mérites d’entendre ce que je pense vraiment.</p>
+            </div>
+          </div>
+
+          <div class="archive-grid">
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">01</span>
+                <h3>Ta voix</h3>
+              </div>
+              <p>Quand tu parles, même le silence devient tendre.</p>
+              <p>J’aime la façon dont ton rire réchauffe l’air autour de moi.</p>
+              <p>Il y a quelque chose de précieux dans chaque mot que tu prononces.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">02</span>
+                <h3>Ton regard</h3>
+              </div>
+              <p>Ton regard a cette lumière particulière qui me fait oublier le monde.</p>
+              <p>J’ai l’impression d’entrer dans un rêve chaque fois que je te regarde.</p>
+              <p>Il y a des yeux qui parlent, et les tiens disent toujours la vérité.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">03</span>
+                <h3>Ton sourire</h3>
+              </div>
+              <p>Ton sourire est un peu de soleil qu’on garderait au fond du cœur.</p>
+              <p>Il rend tout plus simple, plus beau, plus doux.</p>
+              <p>Je pourrais le regarder des heures sans jamais m’en lasser.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">04</span>
+                <h3>Ta douceur</h3>
+              </div>
+              <p>Tu as cette qualité rare de rendre chaque instant plus calme.</p>
+              <p>Tu sais faire naître la tendresse même dans les jours ordinaires.</p>
+              <p>Ta douceur me touche plus que je ne saurais l’exprimer.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">05</span>
+                <h3>Ta présence</h3>
+              </div>
+              <p>Ta présence suffit souvent à faire sentir que tout va bien.</p>
+              <p>Tu es cette chaleur qu’on cherche sans savoir pourquoi.</p>
+              <p>Quand tu es là, tout devient plus lumineux.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">06</span>
+                <h3>Tout ce qu’on partage</h3>
+              </div>
+              <p>Je chéris les petits moments qu’on partage sans les forcer.</p>
+              <p>Ce sont souvent les plus beaux, les plus vrais, les plus intimes.</p>
+              <p>Chaque instant à tes côtés devient un souvenir précieux.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">07</span>
+                <h3>Les petites attentions</h3>
+              </div>
+              <p>Les petites choses comptent énormément quand elles viennent de toi.</p>
+              <p>Elles sont discrètes, mais elles me touchent profondément.</p>
+              <p>J’aime cette façon de prendre soin sans jamais en faire trop.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">08</span>
+                <h3>Ton âme</h3>
+              </div>
+              <p>Ton âme m’impressionne autant que ton visage.</p>
+              <p>Elle porte une beauté calme, sincère et lumineuse.</p>
+              <p>Je t’aime pour la profondeur de ce que tu es.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">09</span>
+                <h3>Ton énergie</h3>
+              </div>
+              <p>Tu portes une énergie douce et joyeuse qui éclaire les coins sombres.</p>
+              <p>Tu sais transformer un moment banal en une vraie surprise.</p>
+              <p>Tu rends la vie plus belle par ta seule présence.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">10</span>
+                <h3>Le calme que tu portes</h3>
+              </div>
+              <p>Il y a en toi un calme rassurant, presque magique.</p>
+              <p>Tu as cette capacité à apaiser ce qui s’agite en moi.</p>
+              <p>Je me sens bien quand je suis près de toi.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">11</span>
+                <h3>Ta gentillesse</h3>
+              </div>
+              <p>Ta gentillesse me touche au plus profond.</p>
+              <p>Elle est simple, vraie, et elle se voit dans chaque geste.</p>
+              <p>Tu fais de la tendresse un langage naturel.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">12</span>
+                <h3>Ton imagination</h3>
+              </div>
+              <p>Tu as cette façon de donner de la couleur à ce qui semble banal.</p>
+              <p>Tu fais naître des petits mondes dans les moments les plus simples.</p>
+              <p>Et je trouve ça absolument magnifique.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">13</span>
+                <h3>Ton humour</h3>
+              </div>
+              <p>Ton humour me fait sourire sans même que je m’en rende compte.</p>
+              <p>Il apporte de la lumière à tout ce qui m’entoure.</p>
+              <p>Tu sais rendre les moments plus joyeux avec très peu de choses.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">14</span>
+                <h3>La façon dont tu m’écoutes</h3>
+              </div>
+              <p>Quand tu m’écoutes, je me sens compris.</p>
+              <p>Et comprendre, c’est déjà une forme de tendresse immense.</p>
+              <p>Je t’aime pour la manière calme et sincère dont tu es là.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">15</span>
+                <h3>Le goût de tes mots</h3>
+              </div>
+              <p>Tes mots ont toujours une douceur particulière.</p>
+              <p>Ils me touchent parce qu’ils viennent du cœur.</p>
+              <p>Et chaque fois que je les lis, j’ai envie de te dire encore plus.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">16</span>
+                <h3>Le goût de la tendresse</h3>
+              </div>
+              <p>Je crois que la tendresse est l’une des choses les plus belles au monde.</p>
+              <p>Et toi, tu la portes sans effort, avec naturel.</p>
+              <p>Tu rends la vie plus belle de cette façon-là.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">17</span>
+                <h3>La façon dont tu me regardes</h3>
+              </div>
+              <p>Je sens que quand tu me regardes, tu vois vraiment quelque chose de beau.</p>
+              <p>Et cette façon de me voir me rend plus doux, plus honnête, plus vivant.</p>
+              <p>Je garderai toujours ce souvenir gravé en moi.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">18</span>
+                <h3>Ton courage</h3>
+              </div>
+              <p>Tu as un courage calme, discret, mais réel.</p>
+              <p>Et j’aime cette force tranquille qui se cache dans ta douceur.</p>
+              <p>Elle me rappelle qu’on peut être fort sans être dur.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">19</span>
+                <h3>Le calme de tes silences</h3>
+              </div>
+              <p>Parfois, les silences les plus beaux sont ceux qu’on partage.</p>
+              <p>Avec toi, le silence n’est jamais vide.</p>
+              <p>Il est rempli d’attente, de tendresse, et de douceur.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">20</span>
+                <h3>Ce que tu inspires</h3>
+              </div>
+              <p>Tu inspires la tendresse, la paix, la beauté simple.</p>
+              <p>Tu m’obliges à voir les choses plus lentement, plus justement.</p>
+              <p>Et je te remercie pour cela, même silencieusement.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">21</span>
+                <h3>La lumière que tu portes</h3>
+              </div>
+              <p>Tu portes une lumière discrète mais très réelle.</p>
+              <p>Elle s’invite sans bruit dans les lieux et dans les cœurs.</p>
+              <p>Je l’ai reconnue immédiatement, et je ne l’oublie plus.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">22</span>
+                <h3>Ton cœur</h3>
+              </div>
+              <p>Ton cœur est quelque chose de rare, de précieux et de doux.</p>
+              <p>Il semble porter en lui de la chaleur, de la patience et du bien.</p>
+              <p>Et je t’aime pour cette profondeur qui t’habite.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">23</span>
+                <h3>Le chemin que tu traces</h3>
+              </div>
+              <p>Tu traces des chemins de lumière dans les espaces les plus simples.</p>
+              <p>Tu fais de la vie un endroit où l’on a envie de rester.</p>
+              <p>Et je veux continuer à marcher près de toi.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">24</span>
+                <h3>Ce que je rêve avec toi</h3>
+              </div>
+              <p>Je rêve de jours qui sont seulement à nous.</p>
+              <p>De petits moments doux, d’innombrables sourires, de longues conversations.</p>
+              <p>Et d’une histoire qui continuerait à se construire doucement.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">25</span>
+                <h3>Le futur qu’on pourrait bâtir</h3>
+              </div>
+              <p>Je peux imaginer des jours paisibles et heureux à côté de toi.</p>
+              <p>Des petits rituels, des regards complices et des souvenirs précieux.</p>
+              <p>Ce futur me paraît plus beau dès que je te pense.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">26</span>
+                <h3>La façon dont tu me rends meilleur</h3>
+              </div>
+              <p>Tu m’inspires à être plus patient, plus tendre, plus sincère.</p>
+              <p>Tu fais naître en moi une forme de douceur que je n’avais pas encore vue.</p>
+              <p>Et je pense que c’est une belle chose de t’avoir dans ma vie.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">27</span>
+                <h3>Les moments simples</h3>
+              </div>
+              <p>Ce sont souvent les moments simples qui comptent le plus.</p>
+              <p>Un peu de silence, un regard, une main dans la main, un mot bien placé.</p>
+              <p>Et avec toi, même le plus simple devient précieux.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">28</span>
+                <h3>La beauté de ton être</h3>
+              </div>
+              <p>Ta beauté ne se limite pas à l’apparence.</p>
+              <p>Elle se voit dans la façon dont tu te tiens, dans ce que tu portes en toi.</p>
+              <p>Et moi, je l’ai vue, et je l’aime profondément.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">29</span>
+                <h3>Le bonheur qui vient de toi</h3>
+              </div>
+              <p>Tu apportes du bonheur sans faire de bruit.</p>
+              <p>Tu rends les jours plus faciles à traverser.</p>
+              <p>Et je suis heureux chaque fois que je peux te penser.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">30</span>
+                <h3>Les petites étoiles</h3>
+              </div>
+              <p>Je pense à toi comme à une étoile qui éclaire doucement la nuit.</p>
+              <p>Une lumière calme, insistante, et rassurante.</p>
+              <p>Et j’aimerais te garder toujours près de mon cœur.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">31</span>
+                <h3>Ce que tu apportes à ma vie</h3>
+              </div>
+              <p>Tu apportes de la douceur, de la poésie, de la chaleur.</p>
+              <p>Tu rends la vie plus belle, plus vraie, plus lumineuse.</p>
+              <p>Et chaque fois que je te pense, je me sens plus heureux.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">32</span>
+                <h3>Les rêves qu’on pourrait partager</h3>
+              </div>
+              <p>J’aime imaginer tous les petits rêves qu’on pourrait partager.</p>
+              <p>Des journées lentes, des soirées calmes, des moments à deux.</p>
+              <p>Je crois qu’avec toi, même les rêves deviennent plus beaux.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">33</span>
+                <h3>Ce que je te dirais encore</h3>
+              </div>
+              <p>Je te dirais que tu es précieuse, magnifique, incroyable.</p>
+              <p>Je te dirais que tu mérites tout ce qu’il y a de meilleur.</p>
+              <p>Et je te dirais encore une fois que je t’aime.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">34</span>
+                <h3>La paix que tu portes</h3>
+              </div>
+              <p>Il y a une paix dans ta présence que je n’oublie pas.</p>
+              <p>Elle me rappelle que tout peut être simple et doux.</p>
+              <p>Et que parfois, l’essentiel se tient à côté de nous.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">35</span>
+                <h3>Les moments à deux</h3>
+              </div>
+              <p>Je garde en tête l’idée de tous les beaux moments qu’on pourrait vivre.</p>
+              <p>Des petites habitudes tendres, des échanges sincères, des sourires.</p>
+              <p>Je veux que notre histoire soit faite de beauté simple.</p>
+            </article>
+
+            <article class="archive-card">
+              <div class="archive-card-header">
+                <span class="archive-number">36</span>
+                <h3>Le mot final</h3>
+              </div>
+              <p>Je t’aime, Léa, avec tout ce qui est doux en moi.</p>
+              <p>Et je veux que tu saches que tu es spéciale à mes yeux.</p>
+              <p>Pour toujours, et encore plus que ça.</p>
+            </article>
+          </div>
+
+          <div class="archive-list">
+            <div class="archive-item"><span>❀</span><p>Tu rends les jours plus tendres.</p></div>
+            <div class="archive-item"><span>❀</span><p>Tu as une beauté qui me touche profondément.</p></div>
+            <div class="archive-item"><span>❀</span><p>Tu fais de chaque instant une petite lumière.</p></div>
+            <div class="archive-item"><span>❀</span><p>Ton sourire reste gravé dans ma mémoire.</p></div>
+            <div class="archive-item"><span>❀</span><p>Tu es la douceur que j’aime garder près de moi.</p></div>
+            <div class="archive-item"><span>❀</span><p>Je suis fier de t’avoir dans ma vie.</p></div>
+            <div class="archive-item"><span>❀</span><p>Je veux te protéger, te chérir, te faire sourire.</p></div>
+            <div class="archive-item"><span>❀</span><p>Chaque mot que je t’écris est porté par mon cœur.</p></div>
+            <div class="archive-item"><span>❀</span><p>Je crois en nous, doucement, mais vraiment.</p></div>
+            <div class="archive-item"><span>❀</span><p>Tu es mon rayon de soleil, même dans les jours gris.</p></div>
+            <div class="archive-item"><span>❀</span><p>J’aime tout ce que tu es, et tout ce que tu inspires.</p></div>
+            <div class="archive-item"><span>❀</span><p>Tu as cette magie simple qui rend tout plus beau.</p></div>
+          </div>
+
+          <div class="archive-quote">
+            <p>« Si je devais te décrire en un seul mot, je dirais : douceur. »</p>
+            <p>« Et si je devais te garder au bout du monde, je le ferais avec tendresse. »</p>
+            <p>« Tu es la preuve que l’amour peut être à la fois simple, calme et immense. »</p>
+          </div>
+        </section>
+
+        <section class="thanks-section" aria-label="Remerciements pour les dessins et cadeaux">
+          <div class="archive-banner">
+            <div class="archive-badge">✿</div>
+            <div>
+              <h2>Merci pour tout</h2>
+              <p>Merci pour tous ces dessins, tous ces cadeaux, et toute cette douceur que tu mets dans les petites choses.</p>
+            </div>
+          </div>
+
+          <div class="thanks-card">
+            <p>Chaque dessin que tu fais a une âme, comme si tu y mettais un peu de toi.</p>
+            <p>Chaque cadeau porte cette chaleur particulière qui me rappelle à quel point tu sais faire de la tendresse un langage.</p>
+            <p>Je te remercie pour ce que tu donnes, si simplement, si profondément.</p>
+            <p>Et je veux que tu saches que tout cela me touche énormément.</p>
+          </div>
+        </section>
+
+        <p class="closing">Je t’aime, Léa. Pour toujours.</p>
+      </main>
+    </div>
+
+    <div class="image-modal" id="imageModal" aria-hidden="true">
+      <button class="image-modal-close" type="button" aria-label="Fermer l’image">×</button>
+      <img id="imageModalImage" src="" alt="Image agrandie" />
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
