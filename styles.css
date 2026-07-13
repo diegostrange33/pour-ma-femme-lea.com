@@ -10,7 +10,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: linear-gradient(135deg, #17131b 0%, #241821 45%, #39222d 100%);
+  background: radial-gradient(circle at top left, rgba(174, 120, 84, 0.18), transparent 28%), linear-gradient(135deg, #17131b 0%, #241821 45%, #39222d 100%);
   color: #f3eadf;
   display: grid;
   place-items: center;
@@ -40,9 +40,9 @@ body::before {
   border: 1px solid rgba(223, 191, 138, 0.4);
   border-radius: 26px;
   padding: 34px 34px 28px;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.38), inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 0 30px rgba(120, 77, 35, 0.22);
-  background: linear-gradient(135deg, rgba(255, 248, 233, 0.18), rgba(233, 214, 185, 0.08));
-  backdrop-filter: blur(10px);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.42), inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 0 35px rgba(120, 77, 35, 0.24);
+  background: linear-gradient(135deg, rgba(255, 248, 233, 0.2), rgba(233, 214, 185, 0.1));
+  backdrop-filter: blur(12px);
   overflow: hidden;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.12);
   isolation: isolate;
@@ -114,6 +114,7 @@ h2 {
 h1 {
   font-size: 2.5rem;
   margin-bottom: 6px;
+  text-shadow: 0 0 18px rgba(255, 220, 170, 0.18);
 }
 
 .intro {
@@ -199,8 +200,8 @@ h2 {
   border: 1px solid rgba(223, 191, 138, 0.28);
   border-radius: 18px;
   padding: 18px;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 12px 24px rgba(0, 0, 0, 0.16);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 10px 24px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   overflow: hidden;
 }
 
@@ -214,7 +215,8 @@ h2 {
 
 .card:hover {
   transform: translateY(-4px);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 30px rgba(0, 0, 0, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 34px rgba(0, 0, 0, 0.24);
+  border-color: rgba(223, 191, 138, 0.42);
 }
 
 .card-wordle,
@@ -265,7 +267,7 @@ button {
   cursor: pointer;
   background: linear-gradient(90deg, #7b5d3c, #5b4127);
   color: #fff9ef;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   box-shadow: 0 8px 18px rgba(58, 38, 23, 0.26);
   border: 1px solid rgba(255, 255, 255, 0.18);
 }
@@ -273,6 +275,7 @@ button {
 button:hover {
   transform: translateY(-2px) scale(1.02);
   box-shadow: 0 10px 24px rgba(93, 69, 41, 0.34);
+  filter: brightness(1.04);
 }
 
 .feedback {
@@ -547,6 +550,7 @@ button:hover {
   border-radius: 18px;
   background: rgba(255, 248, 232, 0.12);
   border: 1px solid rgba(223, 191, 138, 0.24);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
 }
 
 .archive-badge {
@@ -576,7 +580,13 @@ button:hover {
   border-radius: 16px;
   background: rgba(255, 248, 232, 0.1);
   border: 1px solid rgba(223, 191, 138, 0.22);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 8px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.archive-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(223, 191, 138, 0.4);
 }
 
 .archive-card-header {
@@ -671,6 +681,62 @@ button:hover {
 
 .thanks-card p:last-child {
   margin-bottom: 0;
+}
+
+.question-section {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.question-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 248, 232, 0.12);
+  border: 1px solid rgba(223, 191, 138, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.question-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: #f2dfb7;
+  font-weight: 600;
+}
+
+.question-card textarea {
+  min-height: 74px;
+  resize: vertical;
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(223, 191, 138, 0.22);
+}
+
+.question-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.question-actions input {
+  flex: 1 1 220px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 191, 138, 0.22);
+  padding: 10px 14px;
+}
+
+.question-actions button {
+  flex: 0 0 auto;
+}
+
+.send-status {
+  min-height: 1.2em;
+  margin-top: 6px;
+  color: #f0d8aa;
+  font-size: 0.95rem;
 }
 
 .closing {

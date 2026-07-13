@@ -60,7 +60,7 @@
 
           <article class="card card-notepad">
             <h2>Petit carnet</h2>
-            <textarea id="letterNote" rows="5" placeholder="Écris ce que tu ressens..."></textarea>
+            <textarea id="letterNote" rows="5" readonly placeholder="Écris ce que tu ressens..."></textarea>
             <div class="photo-viewer" aria-label="Galerie de souvenirs">
               <img id="galleryImage" src="img2.jpg" alt="Souvenir" />
               <div class="photo-controls">
@@ -480,6 +480,36 @@
             <p>Je te remercie pour ce que tu donnes, si simplement, si profondément.</p>
             <p>Et je veux que tu saches que tout cela me touche énormément.</p>
           </div>
+        </section>
+
+        <section class="question-section" aria-label="Questions à répondre">
+          <div class="archive-banner">
+            <div class="archive-badge">✧</div>
+            <div>
+              <h2>Petites questions pour toi</h2>
+              <p>Réponds à ces trois petites choses, juste pour garder un peu de nous dans ce monde.</p>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <label for="favoriteDish">1. Quel est ton plat favori ?</label>
+            <textarea id="favoriteDish" rows="2" placeholder="Écris ici..."></textarea>
+          </div>
+
+          <div class="question-card">
+            <label for="mostWantedFromMe">2. Quel est la chose que tu veux le plus de ma part ?</label>
+            <textarea id="mostWantedFromMe" rows="2" placeholder="Écris ici..."></textarea>
+          </div>
+
+          <div class="question-card">
+            <label for="ifIWasHereNow">3. Si j’étais là maintenant, que ferais-tu ? (sans mentir, juste la 1re chose qui te vient en tête)</label>
+            <textarea id="ifIWasHereNow" rows="2" placeholder="Écris ici..."></textarea>
+          </div>
+
+          <div class="question-actions">
+            <button id="sendAnswersBtn" type="button">Envoyer les réponses</button>
+          </div>
+          <div id="sendStatus" class="send-status" aria-live="polite"></div>
         </section>
 
         <p class="closing">Je t’aime, Léa. Pour toujours.</p>

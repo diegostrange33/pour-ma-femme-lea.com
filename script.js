@@ -15,6 +15,11 @@ const imageModal = document.getElementById("imageModal");
 const imageModalImage = document.getElementById("imageModalImage");
 const imageModalClose = document.querySelector(".image-modal-close");
 const daysTogetherElement = document.getElementById("daysTogether");
+const sendAnswersButton = document.getElementById("sendAnswersBtn");
+const sendStatus = document.getElementById("sendStatus");
+const favoriteDishInput = document.getElementById("favoriteDish");
+const mostWantedFromMeInput = document.getElementById("mostWantedFromMe");
+const ifIWasHereNowInput = document.getElementById("ifIWasHereNow");
 
 let attempts = [];
 
@@ -28,6 +33,33 @@ function updateDaysTogether() {
 
 updateDaysTogether();
 setInterval(updateDaysTogether, 60000);
+
+function sendAnswersByEmail() {
+  const email = "dmartinsanzsalucci@gmail.com";
+  const answer1 = favoriteDishInput.value.trim() || "(pas de réponse)";
+  const answer2 = mostWantedFromMeInput.value.trim() || "(pas de réponse)";
+  const answer3 = ifIWasHereNowInput.value.trim() || "(pas de réponse)";
+
+  const body = [
+    "Réponses aux petites questions :",
+    "",
+    "1. Quel est ton plat favori ?",
+    answer1,
+    "",
+    "2. Quel est la chose que tu veux le plus de ma part ?",
+    answer2,
+    "",
+    "3. Si j’étais là maintenant, que ferais-tu ?",
+    answer3,
+  ].join("\n");
+
+  const subject = encodeURIComponent("Réponses aux petites questions");
+  const encodedBody = encodeURIComponent(body);
+  window.location.href = `mailto:${email}?subject=${subject}&body=${encodedBody}`;
+  sendStatus.textContent = "Le client mail s’est ouvert avec les réponses déjà préparées.";
+}
+
+sendAnswersButton.addEventListener("click", sendAnswersByEmail);
 
 function openImageModal(src, alt) {
   imageModalImage.src = src;
@@ -127,16 +159,11 @@ wordleForm.addEventListener("submit", (event) => {
   }
 });
 
-const savedNote = localStorage.getItem("loveNote");
-if (savedNote) {
-  noteArea.value = savedNote;
-} else {
-  noteArea.value = "Ma douce Léa, je pense à toi sans cesse...";
-}
+const fixedNote = "Ma douce Léa, je pense à toi sans cesse... je veux passer le reste de mes jours avec toi, et je vais tout faire en mon pouvoir pour le faire et te rendre heureuse.";
+noteArea.value = fixedNote;
+noteArea.readOnly = true;
 
-noteArea.addEventListener("input", () => {
-  localStorage.setItem("loveNote", noteArea.value);
-});
+localStorage.setItem("loveNote", fixedNote);
 
 guessButtons.forEach((button) => {
   button.addEventListener("click", () => {
